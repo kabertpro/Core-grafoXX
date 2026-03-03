@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>CoreógrafoXX — Diseñador de Coreografías</title>
+<style>
+:root {
+  --bg-dark:   #0d1117;
+  --bg-panel:  #161b22;
+  --bg-card:   #21262d;
+  --bg-hover:  #2d333b;
+  --border:    #30363d;
+  --accent:    #58a6ff;
+  --accent2:   #f78166;
+  --green:     #3fb950;
+  --text:      #e6edf3;
+  --text-muted:#8b949e;
+  --radius:    8px;
+  --shadow:    0 4px 20px rgba(0,0,0,0.5);
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+body {
+  font-family:'Segoe UI',system-ui,sans-serif;
+  background:var(--bg-dark); color:var(--text);
+  height:100vh; overflow:hidden;
+  display:flex; flex-direction:column; font-size:14px;
+}
+
+/* HEADER */
+#header {
+  background:var(--bg-panel); border-bottom:1px solid var(--border);
+  padding:6px 14px; display:flex; align-items:center; gap:10px;
+  flex-shrink:0; flex-wrap:wrap;
+}
+#header h1 { font-size:17px; font-weight:700; color:var(--accent); letter-spacing:-0.5px; flex-shrink:0; }
+#header h1 span { color:var(--accent2); }
+.header-sep { flex:1; }
+.toolbar-group {
+  display:flex; align-items:center; gap:6px;
+  padding:4px 8px; background:var(--bg-card);
+  border-radius:var(--radius); border:1px solid var(--border);
+}
+.toolbar-group label { color:var(--text-muted); font-size:12px; }
+.toolbar-group input[type=number] {
+  width:44px; background:var(--bg-dark); border:1px solid var(--border);
+  color:var(--text); border-radius:4px; padding:2px 6px; font-size:13px;
+}
+.btn {
+  cursor:pointer; border:none; border-radius:var(--radius);
+  padding:5px 11px; font-size:13px; font-weight:600;
+  transition:all 0.15s; display:inline-flex; align-items:center; gap:5px;
+}
+.btn-primary { background:var(--accent); color:#0d1117; }
+.btn-primary:hover { background:#79bcff; }
+.btn-danger  { background:var(--accent2); color:#0d1117; }
+.btn-danger:hover  { background:#ff9580; }
+.btn-ghost   { background:var(--bg-card); color:var(--text); border:1px solid var(--border); }
+.btn-ghost:hover   { background:var(--bg-hover); }
+.btn-success { background:var(--green); color:#0d1117; }
+.btn-success:hover { background:#56d364; }
+.btn-sm  { padding:4px 8px; font-size:12px; }
+.btn-icon{ padding:5px; width:28px; height:28px; justify-content:center; font-size:14px; }
+
+/* LAYOUT */
+#main { display:flex; flex:1; overflow:hidden; }
+
+/* PANEL ESCENAS */
+#panel-scenes {
+  width:210px; min-width:170px; background:var(--bg-panel);
+  border-right:1px solid var(--border);
+  display:flex; flex-direction:column; overflow:hidden; flex-shrink:0;
+}
+#panel-scenes h2 {
+  padding:9px 13px; font-size:11px; font-weight:700;
+  text-transform:uppercase; letter-spacing:1px;
+  color:var(--text-muted); border-bottom:1px solid var(--border); flex-shrink:0;
+}
+#scenes-list { flex:1; overflow-y:auto; padding:6px; display:flex; flex-direction:column; gap:4px; }
+.scene-item {
+  background:var(--bg-card); border:1px solid var(--border);
+  border-radius:var(--radius); padding:7px 9px;
+  cursor:pointer; transition:all 0.15s; position:relative;
+}
+.scene-item:hover { background:var(--bg-hover); }
+.scene-item.active { border-color:var(--accent); background:rgba(88,166,255,0.1); }
+.scene-item .scene-name { font-size:13px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.scene-item .scene-dur  { font-size:11px; color:var(--text-muted); margin-top:2px; }
+.scene-item .scene-actions { position:absolute; right:6px; top:50%; transform:translateY(-50%); display:none; gap:3px; }
+.scene-item:hover .scene-actions { display:flex; }
+.scene-btn {
+  background:var(--bg-dark); border:1px solid var(--border);
+  color:var(--text-muted); border-radius:4px; padding:2px 5px;
+  font-size:11px; cursor:pointer; line-height:1;
+}
+.scene-btn:hover { color:var(--text); background:var(--bg-hover); }
+#scene-add { margin:7px; flex-shrink:0; }
+
+/* PANEL GRID */
+#panel-grid { flex:1; display:flex; flex-direction:column; overflow:hidden; }
+#grid-header {
+  padding:7px 14px; border-bottom:1px solid var(--border);
+  display:flex; align-items:center; gap:9px;
+  font-size:13px; flex-shrink:0; flex-wrap:wrap;
+  background:var(--bg-panel);
+}
+#grid-header .scene-title-edit {
+  background:transparent; border:none; border-bottom:1px dashed var(--border);
+  color:var(--text); font-size:15px; font-weight:700; outline:none; width:150px;
+}
+#grid-header .scene-title-edit:focus { border-color:var(--accent); }
+.dur-input {
+  background:var(--bg-card); border:1px solid var(--border);
+  color:var(--text); border-radius:4px; padding:3px 7px; font-size:13px; width:65px; outline:none;
+}
+.zoom-controls {
+  display:flex; align-items:center; gap:5px;
+  background:var(--bg-card); border:1px solid var(--border);
+  border-radius:var(--radius); padding:3px 8px;
+}
+.zoom-controls span { font-size:12px; color:var(--text-muted); min-width:38px; text-align:center; }
+
+#grid-wrap { flex:1; overflow:auto; padding:16px; }
+#grid-outer { display:inline-block; }
+
+/* Encabezados Excel */
+#col-headers { display:flex; margin-left:40px; margin-bottom:3px; }
+.col-header {
+  font-size:10px; font-weight:700; color:var(--accent);
+  text-align:center; flex-shrink:0;
+  background:rgba(88,166,255,0.1);
+  border-radius:4px 4px 0 0; padding:2px 0;
+  border:1px solid rgba(88,166,255,0.25); border-bottom:none;
+  letter-spacing:1px;
+}
+#grid-rows { display:flex; flex-direction:column; }
+.grid-row { display:flex; align-items:stretch; margin-bottom:4px; }
+.row-header {
+  font-size:10px; font-weight:700; color:var(--accent);
+  display:flex; align-items:center; justify-content:center;
+  flex-shrink:0; width:38px;
+  background:rgba(88,166,255,0.1);
+  border-radius:4px 0 0 4px;
+  border:1px solid rgba(88,166,255,0.25); border-right:none;
+}
+
+/* CELDA */
+.cell {
+  background:var(--bg-card); border:1.5px solid var(--border);
+  border-radius:0 var(--radius) var(--radius) 0;
+  cursor:pointer; transition:border-color 0.15s, background 0.15s;
+  display:flex; flex-direction:column; align-items:center;
+  padding:3px 2px 2px; user-select:none; flex-shrink:0;
+  margin-right:4px;
+}
+.cell:first-of-type { border-radius:var(--radius); }
+.cell:hover { border-color:var(--accent); background:var(--bg-hover); }
+.cell.selected {
+  border-color:var(--accent2); background:rgba(247,129,102,0.1);
+  box-shadow:0 0 0 2px rgba(247,129,102,0.3);
+}
+.cell .coord {
+  font-size:9px; color:var(--text-muted); font-weight:700;
+  letter-spacing:0.5px; line-height:1;
+  align-self:flex-start; padding-left:3px; margin-bottom:1px;
+}
+.cell svg { flex:1; width:100%; }
+
+/* PANEL PROPIEDADES */
+#panel-props {
+  width:275px; min-width:240px; background:var(--bg-panel);
+  border-left:1px solid var(--border);
+  display:flex; flex-direction:column; overflow:hidden; flex-shrink:0;
+}
+#panel-props h2 {
+  padding:9px 13px; font-size:11px; font-weight:700;
+  text-transform:uppercase; letter-spacing:1px;
+  color:var(--text-muted); border-bottom:1px solid var(--border); flex-shrink:0;
+}
+#props-content { flex:1; overflow-y:auto; padding:11px; }
+.prop-section { margin-bottom:13px; }
+.prop-section h3 {
+  font-size:11px; font-weight:700; color:var(--text-muted);
+  text-transform:uppercase; letter-spacing:0.8px; margin-bottom:7px;
+}
+.prop-grid { display:grid; grid-template-columns:1fr 1fr; gap:4px; }
+.prop-grid.cols3 { grid-template-columns:1fr 1fr 1fr; }
+.prop-option {
+  background:var(--bg-card); border:1.5px solid var(--border);
+  border-radius:var(--radius); padding:5px 3px;
+  cursor:pointer; text-align:center; transition:all 0.15s;
+  display:flex; flex-direction:column; align-items:center; gap:2px;
+  font-size:11px; color:var(--text-muted); line-height:1.2;
+}
+.prop-option:hover { border-color:var(--accent); color:var(--text); background:var(--bg-hover); }
+.prop-option.active { border-color:var(--accent); background:rgba(88,166,255,0.15); color:var(--text); }
+.prop-option .icon { font-size:17px; line-height:1; }
+
+/* Colores por parte */
+.color-part-row {
+  display:flex; flex-direction:column; gap:3px;
+  background:var(--bg-card); border:1px solid var(--border);
+  border-radius:var(--radius); padding:7px 9px; margin-bottom:5px;
+}
+.color-part-row .part-label { font-size:11px; color:var(--text-muted); margin-bottom:3px; }
+.color-part-inner { display:flex; align-items:center; gap:8px; }
+.color-part-inner input[type=color] {
+  width:34px; height:26px; border:none; background:none;
+  cursor:pointer; border-radius:4px; padding:0; flex-shrink:0;
+}
+.color-presets { display:flex; gap:3px; flex-wrap:wrap; }
+.color-preset {
+  width:18px; height:18px; border-radius:50%; cursor:pointer;
+  border:1.5px solid rgba(255,255,255,0.1); transition:border-color 0.1s; flex-shrink:0;
+}
+.color-preset:hover { border-color:#fff; transform:scale(1.2); }
+
+.info-none { text-align:center; color:var(--text-muted); font-size:13px; padding:20px 10px; }
+.multi-info {
+  background:rgba(88,166,255,0.1); border:1px solid var(--accent);
+  border-radius:var(--radius); padding:7px; font-size:12px;
+  color:var(--accent); margin-bottom:11px; text-align:center;
+}
+.apply-all-btn { width:100%; margin-top:5px; }
+
+/* PLAYBAR */
+#playbar {
+  background:var(--bg-panel); border-top:1px solid var(--border);
+  padding:7px 14px; display:flex; align-items:center; gap:9px;
+  flex-shrink:0; flex-wrap:wrap;
+}
+#scene-indicator {
+  background:var(--bg-card); border:1px solid var(--border);
+  border-radius:var(--radius); padding:4px 11px; font-size:13px; font-weight:600;
+}
+.speed-wrap { display:flex; align-items:center; gap:6px; font-size:12px; color:var(--text-muted); }
+#progress-bar {
+  flex:1; height:6px; background:var(--bg-card);
+  border-radius:10px; overflow:hidden; min-width:80px; border:1px solid var(--border);
+}
+#progress-fill { height:100%; background:var(--accent); transition:width 0.1s linear; width:0%; }
+
+/* MODO PRESENTACIÓN */
+#presentation-mode {
+  display:none; position:fixed; inset:0; background:#000; z-index:9999;
+  flex-direction:column; align-items:center; justify-content:center;
+}
+#presentation-mode.active { display:flex; }
+#pm-scene-name { color:#fff; font-size:26px; font-weight:700; margin-bottom:16px; letter-spacing:1px; }
+#pm-close {
+  position:fixed; top:18px; right:18px;
+  background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.25);
+  color:#fff; padding:7px 14px; border-radius:8px;
+  cursor:pointer; font-size:13px; font-weight:600; z-index:10001;
+}
+#pm-close:hover { background:rgba(255,255,255,0.22); }
+#pm-controls {
+  position:fixed; bottom:18px; left:50%; transform:translateX(-50%);
+  display:flex; gap:9px; z-index:10001;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width:5px; height:5px; }
+::-webkit-scrollbar-track { background:var(--bg-dark); }
+::-webkit-scrollbar-thumb { background:var(--border); border-radius:10px; }
+
+/* MODALES */
+.modal-overlay {
+  display:none; position:fixed; inset:0;
+  background:rgba(0,0,0,0.72); z-index:1000;
+  align-items:center; justify-content:center;
+}
+.modal-overlay.active { display:flex; }
+.modal {
+  background:var(--bg-panel); border:1px solid var(--border);
+  border-radius:12px; padding:22px; min-width:340px; max-width:90vw; box-shadow:var(--shadow);
+}
+.modal h3 { font-size:16px; font-weight:700; margin-bottom:14px; }
+.modal textarea {
+  width:100%; background:var(--bg-dark); border:1px solid var(--border);
+  color:var(--text); border-radius:var(--radius); padding:8px;
+  font-size:13px; outline:none; font-family:monospace; min-height:260px; resize:vertical;
+}
+.modal-actions { display:flex; gap:7px; margin-top:11px; justify-content:flex-end; }
+
+/* TOOLTIP */
+#tooltip {
+  position:fixed; background:var(--bg-card);
+  border:1px solid var(--accent); border-radius:6px;
+  padding:3px 10px; font-size:12px; font-weight:700;
+  color:var(--accent); pointer-events:none; z-index:500; display:none;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){ #panel-scenes{width:155px;min-width:130px;} #panel-props{width:195px;min-width:175px;} }
+@media(max-width:520px){ #panel-scenes,#panel-props{display:none;} }
+</style>
+</head>
+<body>
+
+<div id="tooltip"></div>
+
+<!-- HEADER -->
+<div id="header">
+  <h1>Coreógrafo<span>XX</span></h1>
+  <div class="toolbar-group">
+    <label>Filas</label>
+    <input type="number" id="inp-rows" value="4" min="1" max="20"/>
+    <label>Cols</label>
+    <input type="number" id="inp-cols" value="6" min="1" max="26"/>
+    <button class="btn btn-ghost btn-sm" onclick="applyGridSize()">Aplicar</button>
+  </div>
+  <div class="header-sep"></div>
+  <button class="btn btn-ghost btn-sm" onclick="exportJSON()">⬇ Exportar JSON</button>
+  <button class="btn btn-ghost btn-sm" onclick="openImport()">⬆ Importar JSON</button>
+  <button class="btn btn-ghost btn-sm" onclick="exportParticipants()">📋 Por Estudiante</button>
+  <button class="btn btn-primary btn-sm" onclick="enterPresentation()">🎬 Presentación</button>
+</div>
+
+<!-- LAYOUT -->
+<div id="main">
+
+  <!-- ESCENAS -->
+  <div id="panel-scenes">
+    <h2>🎬 Escenas</h2>
+    <div id="scenes-list"></div>
+    <div id="scene-add">
+      <button class="btn btn-success" style="width:100%;" onclick="addScene()">+ Nueva Escena</button>
+    </div>
+  </div>
+
+  <!-- GRID -->
+  <div id="panel-grid">
+    <div id="grid-header">
+      <span style="color:var(--text-muted);font-size:12px;">Escena:</span>
+      <input class="scene-title-edit" id="scene-name-input" value="Escena 1" oninput="updateCurrentSceneName(this.value)"/>
+      <span style="color:var(--text-muted);font-size:12px;">Duración:</span>
+      <input type="number" class="dur-input" id="scene-dur-input" value="3" min="0.5" max="60" step="0.5" oninput="updateCurrentSceneDur(this.value)"/>
+      <span style="color:var(--text-muted);font-size:11px;">seg</span>
+      <div style="flex:1"></div>
+      <div class="zoom-controls">
+        <button class="btn btn-ghost btn-icon" onclick="changeZoom(-0.15)" title="Alejar (Ctrl −)">−</button>
+        <span id="zoom-label">100%</span>
+        <button class="btn btn-ghost btn-icon" onclick="changeZoom(+0.15)" title="Acercar (Ctrl +)">+</button>
+        <button class="btn btn-ghost btn-sm" onclick="resetZoom()" title="Restablecer zoom">⊙</button>
+      </div>
+      <button class="btn btn-ghost btn-sm" onclick="selectAll()">Sel. Todo</button>
+      <button class="btn btn-ghost btn-sm" onclick="clearSelection()">Limpiar</button>
+    </div>
+    <div id="grid-wrap">
+      <div id="grid-outer">
+        <div id="col-headers"></div>
+        <div id="grid-rows"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROPIEDADES -->
+  <div id="panel-props">
+    <h2>⚙ Propiedades</h2>
+    <div id="props-content">
+      <div class="info-none" id="props-empty">Haz clic en un estudiante<br>para editar sus propiedades</div>
+      <div id="props-editor" style="display:none;">
+        <div class="prop-section">
+          <h3>🎨 Colores</h3>
+          <div id="color-rows"></div>
+        </div>
+        <div class="prop-section">
+          <h3>🧍 Postura</h3>
+          <div class="prop-grid cols3" id="posture-opts"></div>
+        </div>
+        <div class="prop-section">
+          <h3>💪 Brazos</h3>
+          <div class="prop-grid cols3" id="arms-opts"></div>
+        </div>
+        <button class="btn btn-ghost btn-sm apply-all-btn" onclick="applyToAll()">Aplicar a Seleccionados</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- PLAYBAR -->
+<div id="playbar">
+  <button class="btn btn-ghost btn-icon" onclick="prevScene()" title="Anterior">⏮</button>
+  <button class="btn btn-success btn-icon" id="play-btn" onclick="togglePlay()">▶</button>
+  <button class="btn btn-danger  btn-icon" onclick="stopPlay()">⏹</button>
+  <button class="btn btn-ghost btn-icon" onclick="nextScene()" title="Siguiente">⏭</button>
+  <div id="scene-indicator">Escena 1 / 1</div>
+  <div id="progress-bar"><div id="progress-fill"></div></div>
+  <div class="speed-wrap">
+    <span>Velocidad:</span>
+    <input type="range" id="speed-slider" min="0.25" max="3" step="0.25" value="1" style="width:75px;"
+      oninput="document.getElementById('speed-val').textContent=this.value+'x'"/>
+    <span id="speed-val">1x</span>
+  </div>
+</div>
+
+<!-- MODO PRESENTACIÓN -->
+<div id="presentation-mode">
+  <button id="pm-close" onclick="exitPresentation()">✕ Salir</button>
+  <div id="pm-scene-name"></div>
+  <div id="pm-grid"></div>
+  <div id="pm-controls">
+    <button class="btn btn-ghost" onclick="pmPrev()">⏮</button>
+    <button class="btn btn-success" id="pm-play-btn" onclick="pmTogglePlay()">▶ Play</button>
+    <button class="btn btn-danger"  onclick="pmStop()">⏹</button>
+    <button class="btn btn-ghost"   onclick="pmNext()">⏭</button>
+  </div>
+</div>
+
+<!-- MODAL IMPORTAR -->
+<div class="modal-overlay" id="modal-import">
+  <div class="modal">
+    <h3>⬆ Importar Proyecto JSON</h3>
+    <textarea id="import-textarea" placeholder="Pega el JSON del proyecto aquí..."></textarea>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('modal-import')">Cancelar</button>
+      <button class="btn btn-primary" onclick="doImport()">Importar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL ESTUDIANTES -->
+<div class="modal-overlay" id="modal-participants">
+  <div class="modal" style="min-width:500px;max-width:90vw;">
+    <h3>📋 Instrucciones por Estudiante</h3>
+    <textarea id="participants-text" style="font-size:12px;" readonly></textarea>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('modal-participants')">Cerrar</button>
+      <button class="btn btn-primary" onclick="copyParticipants()">Copiar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ================================================================
+   ESTADO GLOBAL
+================================================================ */
+let state = {
+  rows: 4, cols: 6,
+  scenes: [],
+  currentScene: 0,
+  selected: new Set()
+};
+
+let zoomLevel     = 1.0;
+const ZOOM_MIN    = 0.3;
+const ZOOM_MAX    = 2.5;
+const BASE_W      = 88;   // ancho base de celda (px en viewBox)
+const BASE_H      = 106;  // alto base de celda (px en viewBox)
+
+let isPlaying = false, playTimer = null, progressTimer = null;
+
+/* ================================================================
+   OPCIONES
+================================================================ */
+
+/** Posturas con términos "de frente / de espaldas" */
+const POSTURES = [
+  { id:'stand',  label:'De pie',       icon:'🧍' },
+  { id:'crouch', label:'Agachado',     icon:'🤸' },
+  { id:'leanL',  label:'Inc. Izq.',    icon:'↙'  },
+  { id:'leanR',  label:'Inc. Der.',    icon:'↘'  },
+  { id:'back',   label:'De espaldas',  icon:'🔄' },
+  { id:'front',  label:'De frente',    icon:'👤' }
+];
+
+const ARMS = [
+  { id:'down',    label:'Abajo',       icon:'⬇' },
+  { id:'up',      label:'Arriba',      icon:'⬆' },
+  { id:'open',    label:'Abiertos',    icon:'↔' },
+  { id:'leftUp',  label:'Izq. Arriba', icon:'↖' },
+  { id:'rightUp', label:'Der. Arriba', icon:'↗' },
+  { id:'cross',   label:'Cruzados',    icon:'✖' }
+];
+
+/** Partes del cuerpo con colores independientes */
+const COLOR_PARTS = [
+  { key:'shirtFront', label:'Camiseta (de frente)',  def:'#1a3a6b' },
+  { key:'shirtBack',  label:'Camiseta (de espaldas)',def:'#1a3a6b' },
+  { key:'armsColor',  label:'Brazos / Mangas',       def:'#1f4d96' },
+  { key:'pantsColor', label:'Pantalón',              def:'#0d1f3c' },
+];
+
+const COLOR_PRESETS = [
+  '#1a3a6b','#f0f0f0','#2563a8','#ffffff',
+  '#c0c0c0','#8b2020','#1a6b3a','#c8a000',
+  '#e63946','#f1a208','#2d6a4f','#000000'
+];
+
+function defaultParticipant() {
+  return { posture:'stand', arms:'down',
+           shirtFront:'#1a3a6b', shirtBack:'#1a3a6b',
+           armsColor:'#1f4d96', pantsColor:'#0d1f3c' };
+}
+
+/* ================================================================
+   COORDENADAS ESTILO EXCEL  A1, B2, C3…
+================================================================ */
+function colLetter(c) { return String.fromCharCode(65 + c); }
+function indexToCoord(idx) {
+  const r = Math.floor(idx / state.cols);
+  const c = idx % state.cols;
+  return `${colLetter(c)}${r + 1}`;
+}
+
+/* ================================================================
+   INICIO
+================================================================ */
+function init() {
+  addScene();
+  renderScenesList(); renderGrid(); renderProps(); renderPlaybar();
+}
+
+/* ================================================================
+   ESCENAS
+================================================================ */
+function addScene() {
+  const n = state.scenes.length + 1;
+  const base = state.scenes[state.currentScene];
+  const total = state.rows * state.cols;
+  const participants = Array.from({length:total}, (_,i) =>
+    base && base.participants[i] ? {...base.participants[i]} : defaultParticipant()
+  );
+  state.scenes.push({ name:`Escena ${n}`, duration:3, participants });
+  state.currentScene = state.scenes.length - 1;
+  state.selected.clear();
+  renderScenesList(); renderGrid(); renderProps(); renderPlaybar(); updateSceneHeader();
+}
+
+function duplicateScene(idx) {
+  const src = state.scenes[idx];
+  state.scenes.splice(idx+1, 0, {
+    name: src.name+' (copia)', duration: src.duration,
+    participants: src.participants.map(p=>({...p}))
+  });
+  state.currentScene = idx+1;
+  renderScenesList(); renderGrid(); renderPlaybar(); updateSceneHeader();
+}
+
+function deleteScene(idx) {
+  if (state.scenes.length <= 1) { alert('Debe haber al menos una escena.'); return; }
+  state.scenes.splice(idx, 1);
+  if (state.currentScene >= state.scenes.length) state.currentScene = state.scenes.length-1;
+  renderScenesList(); renderGrid(); renderPlaybar(); updateSceneHeader();
+}
+
+function switchScene(idx) {
+  if (idx === state.currentScene) return;
+  state.currentScene = idx; state.selected.clear();
+  renderScenesList(); renderGrid(); renderProps(); renderPlaybar(); updateSceneHeader();
+}
+
+function updateCurrentSceneName(v) { state.scenes[state.currentScene].name = v; renderScenesList(); renderPlaybar(); }
+function updateCurrentSceneDur(v)  { state.scenes[state.currentScene].duration = parseFloat(v)||3; }
+function updateSceneHeader() {
+  const sc = state.scenes[state.currentScene];
+  document.getElementById('scene-name-input').value = sc.name;
+  document.getElementById('scene-dur-input').value  = sc.duration;
+}
+
+/* ================================================================
+   GRID SIZE
+================================================================ */
+function applyGridSize() {
+  state.rows = Math.max(1,Math.min(20, parseInt(document.getElementById('inp-rows').value)||4));
+  state.cols = Math.max(1,Math.min(26, parseInt(document.getElementById('inp-cols').value)||6));
+  const total = state.rows * state.cols;
+  state.scenes.forEach(sc => {
+    while (sc.participants.length < total) sc.participants.push(defaultParticipant());
+    sc.participants.length = total;
+  });
+  state.selected.clear();
+  renderGrid(); renderProps();
+}
+
+/* ================================================================
+   ZOOM
+================================================================ */
+function changeZoom(d) { zoomLevel = Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, zoomLevel+d)); applyZoom(); }
+function resetZoom()   { zoomLevel = 1.0; applyZoom(); }
+function applyZoom()   {
+  document.getElementById('zoom-label').textContent = Math.round(zoomLevel*100)+'%';
+  renderGrid();
+}
+function cw() { return Math.round(BASE_W * zoomLevel); }
+function ch() { return Math.round(BASE_H * zoomLevel); }
+
+/* ================================================================
+   SELECCIÓN
+================================================================ */
+function cellClick(idx, e) {
+  if (e.ctrlKey || e.metaKey) {
+    state.selected.has(idx) ? state.selected.delete(idx) : state.selected.add(idx);
+  } else if (e.shiftKey && state.selected.size > 0) {
+    const last = [...state.selected].pop();
+    for (let i=Math.min(last,idx); i<=Math.max(last,idx); i++) state.selected.add(i);
+  } else {
+    if (state.selected.size===1 && state.selected.has(idx)) state.selected.clear();
+    else { state.selected.clear(); state.selected.add(idx); }
+  }
+  renderGrid(); renderProps();
+}
+function selectAll() {
+  for (let i=0;i<state.rows*state.cols;i++) state.selected.add(i);
+  renderGrid(); renderProps();
+}
+function clearSelection() { state.selected.clear(); renderGrid(); renderProps(); }
+
+/* ================================================================
+   PROPIEDADES
+================================================================ */
+function setProp(prop, value) {
+  const sc = state.scenes[state.currentScene];
+  state.selected.forEach(i => { if (sc.participants[i]) sc.participants[i][prop] = value; });
+  renderGrid(); renderProps();
+}
+function applyToAll() {
+  const btn = document.querySelector('.apply-all-btn');
+  btn.textContent = '✓ Aplicado';
+  setTimeout(()=>btn.textContent='Aplicar a Seleccionados', 1300);
+}
+
+/* ================================================================
+   DIBUJO SVG — FIGURAS ROBUSTAS
+   ViewBox fijo: 80×90
+================================================================ */
+const VW = 80, VH = 90; // dimensiones del viewBox
+
+/**
+ * Genera el SVG de un monito robusto dado el estado del participante.
+ * Los cuerpos son anchos para distinguir bien los colores.
+ * @param {Object} p - participante
+ * @returns {string} - markup SVG interno
+ */
+function drawStickman(p) {
+  const W = VW, H = VH;
+  const cx = W / 2;
+  const isBack = (p.posture === 'back');
+
+  // ---- Colores ----
+  const shirtColor = isBack ? (p.shirtBack||'#1a3a6b') : (p.shirtFront||'#1a3a6b');
+  const armsColor  = p.armsColor  || '#1f4d96';
+  const pantsColor = p.pantsColor || '#0d1f3c';
+  const skinColor  = '#f5c285';
+
+  // Cabello: casi negro si está de espaldas, marrón oscuro de frente
+  const hairColor  = isBack ? '#150e05' : '#3b2507';
+
+  // Borde torso (más claro que el color de la camiseta)
+  const shirtEdge  = lc(shirtColor, 50);
+
+  // ---- Geometría según postura ----
+  const headR = H * 0.112;
+
+  // Valores comunes para postura de pie, de frente
+  let headCX = cx, headCY;
+  let torsoTopX = cx, torsoTopY;  // punto de hombros (centro)
+  let torsoW;   // semi-ancho del torso (hombros)
+  let hipW;     // semi-ancho de la cadera
+  let hipX = cx, hipY;
+  let legLX, legLY, legRX, legRY;
+
+  switch (p.posture) {
+    case 'crouch':
+      headCY    = H * 0.28;
+      torsoTopY = headCY + headR + 1;
+      hipY      = H * 0.60;
+      torsoW    = W * 0.165; hipW = W * 0.12;
+      legLX = cx - W*0.21; legLY = H*0.84;
+      legRX = cx + W*0.21; legRY = H*0.84;
+      break;
+    case 'leanL':
+      headCX    = cx - W*0.06; headCY = H*0.17;
+      torsoTopX = cx - W*0.03;
+      torsoTopY = headCY + headR + 1;
+      hipX      = cx + W*0.03; hipY = H*0.63;
+      torsoW    = W*0.155; hipW = W*0.11;
+      legLX = cx - W*0.07; legLY = H*0.90;
+      legRX = cx + W*0.22; legRY = H*0.87;
+      break;
+    case 'leanR':
+      headCX    = cx + W*0.06; headCY = H*0.17;
+      torsoTopX = cx + W*0.03;
+      torsoTopY = headCY + headR + 1;
+      hipX      = cx - W*0.03; hipY = H*0.63;
+      torsoW    = W*0.155; hipW = W*0.11;
+      legLX = cx - W*0.22; legLY = H*0.87;
+      legRX = cx + W*0.07; legRY = H*0.90;
+      break;
+    case 'back': case 'front': case 'stand': default:
+      headCY    = H * 0.14;
+      torsoTopY = headCY + headR + 1;
+      hipY      = H * 0.58;
+      torsoW    = W * 0.165; hipW = W * 0.12;
+      legLX = cx - W*0.13; legLY = H*0.91;
+      legRX = cx + W*0.13; legRY = H*0.91;
+      break;
+  }
+
+  // Dirección del torso (vector normalizado)
+  const dX = hipX - torsoTopX, dY = hipY - torsoTopY;
+  const dLen = Math.hypot(dX, dY) || 1;
+  const tx = dX/dLen, ty = dY/dLen;  // vector axial
+  const px = -ty,     py = tx;        // vector perpendicular
+
+  // ---- Brazos ----
+  // Punto de unión de brazos: 25% del torso desde los hombros
+  const aAnchorX = torsoTopX + tx*(dLen*0.22);
+  const aAnchorY = torsoTopY + ty*(dLen*0.22);
+  const armLen   = dLen * 0.60;
+
+  let aLX2, aLY2, aRX2, aRY2;
+  switch (p.arms) {
+    case 'up':
+      // Apuntan hacia arriba (contrario al torso)
+      aLX2 = aAnchorX - px*W*0.20 - tx*armLen*0.9;
+      aLY2 = aAnchorY - py*W*0.20 - ty*armLen*0.9;
+      aRX2 = aAnchorX + px*W*0.20 - tx*armLen*0.9;
+      aRY2 = aAnchorY + py*W*0.20 - ty*armLen*0.9;
+      break;
+    case 'open':
+      // Horizontales
+      aLX2 = aAnchorX - px*W*0.40;
+      aLY2 = aAnchorY - py*W*0.40;
+      aRX2 = aAnchorX + px*W*0.40;
+      aRY2 = aAnchorY + py*W*0.40;
+      break;
+    case 'leftUp':
+      aLX2 = aAnchorX - px*W*0.20 - tx*armLen*0.9;
+      aLY2 = aAnchorY - py*W*0.20 - ty*armLen*0.9;
+      aRX2 = aAnchorX + px*W*0.22 + tx*armLen*0.75;
+      aRY2 = aAnchorY + py*W*0.22 + ty*armLen*0.75;
+      break;
+    case 'rightUp':
+      aLX2 = aAnchorX - px*W*0.22 + tx*armLen*0.75;
+      aLY2 = aAnchorY - py*W*0.22 + ty*armLen*0.75;
+      aRX2 = aAnchorX + px*W*0.20 - tx*armLen*0.9;
+      aRY2 = aAnchorY + py*W*0.20 - ty*armLen*0.9;
+      break;
+    case 'cross':
+      aLX2 = aAnchorX + px*W*0.09 + tx*armLen*0.55;
+      aLY2 = aAnchorY + py*W*0.09 + ty*armLen*0.55;
+      aRX2 = aAnchorX - px*W*0.09 + tx*armLen*0.55;
+      aRY2 = aAnchorY - py*W*0.09 + ty*armLen*0.55;
+      break;
+    case 'down': default:
+      // Muy pegados al cuerpo: paralelos al torso, desplazados lateralmente muy poco
+      aLX2 = aAnchorX - px*W*0.14 + tx*armLen*0.82;
+      aLY2 = aAnchorY - py*W*0.14 + ty*armLen*0.82;
+      aRX2 = aAnchorX + px*W*0.14 + tx*armLen*0.82;
+      aRY2 = aAnchorY + py*W*0.14 + ty*armLen*0.82;
+      break;
+  }
+
+  // ---- Puntos del trapecio del torso ----
+  const sLX = torsoTopX - px*torsoW, sLY = torsoTopY - py*torsoW; // hombro izq
+  const sRX = torsoTopX + px*torsoW, sRY = torsoTopY + py*torsoW; // hombro der
+  const hLX = hipX      - px*hipW,   hLY = hipY      - py*hipW;   // cadera izq
+  const hRX = hipX      + px*hipW,   hRY = hipY      + py*hipW;   // cadera der
+
+  // ---- SVG ----
+  let s = '';
+
+  // Piernas gruesas
+  const legW = Math.max(5, W*0.068);
+  s += `<line x1="${hipX}" y1="${hipY}" x2="${legLX}" y2="${legLY}"
+    stroke="${pantsColor}" stroke-width="${legW}" stroke-linecap="round"/>`;
+  s += `<line x1="${hipX}" y1="${hipY}" x2="${legRX}" y2="${legRY}"
+    stroke="${pantsColor}" stroke-width="${legW}" stroke-linecap="round"/>`;
+  // Reflejo piernas
+  s += `<line x1="${hipX}" y1="${hipY}" x2="${legLX}" y2="${legLY}"
+    stroke="${lc(pantsColor,30)}" stroke-width="1.2" stroke-linecap="round" opacity="0.5"/>`;
+  s += `<line x1="${hipX}" y1="${hipY}" x2="${legRX}" y2="${legRY}"
+    stroke="${lc(pantsColor,30)}" stroke-width="1.2" stroke-linecap="round" opacity="0.5"/>`;
+
+  // Torso robusto (trapecio)
+  s += `<polygon points="${sLX},${sLY} ${sRX},${sRY} ${hRX},${hRY} ${hLX},${hLY}"
+    fill="${shirtColor}" stroke="${shirtEdge}" stroke-width="1.5" stroke-linejoin="round"/>`;
+
+  // Detalle central de la camiseta (costura)
+  s += `<line x1="${torsoTopX}" y1="${torsoTopY+3}" x2="${hipX}" y2="${hipY-2}"
+    stroke="${lc(shirtColor,60)}" stroke-width="0.8" opacity="0.4"/>`;
+
+  // Brazos robustos (ancho para ver el color de manga)
+  const armSW = torsoW * 0.72; // punto de salida en los hombros
+  const armW2 = Math.max(4, W*0.063);
+  s += `<line x1="${torsoTopX - px*armSW}" y1="${torsoTopY - py*armSW}"
+              x2="${aLX2}" y2="${aLY2}"
+    stroke="${armsColor}" stroke-width="${armW2}" stroke-linecap="round"/>`;
+  s += `<line x1="${torsoTopX + px*armSW}" y1="${torsoTopY + py*armSW}"
+              x2="${aRX2}" y2="${aRY2}"
+    stroke="${armsColor}" stroke-width="${armW2}" stroke-linecap="round"/>`;
+  // Reflejo brazos
+  s += `<line x1="${torsoTopX - px*armSW}" y1="${torsoTopY - py*armSW}"
+              x2="${aLX2}" y2="${aLY2}"
+    stroke="${lc(armsColor,40)}" stroke-width="1" stroke-linecap="round" opacity="0.45"/>`;
+  s += `<line x1="${torsoTopX + px*armSW}" y1="${torsoTopY + py*armSW}"
+              x2="${aRX2}" y2="${aRY2}"
+    stroke="${lc(armsColor,40)}" stroke-width="1" stroke-linecap="round" opacity="0.45"/>`;
+
+  // Cabeza
+  const headFill = isBack ? '#c8a47a' : skinColor;
+  s += `<circle cx="${headCX}" cy="${headCY}" r="${headR}"
+    fill="${headFill}" stroke="${isBack ? '#a07850':'#d4924a'}" stroke-width="1.5"/>`;
+
+  // Cabello
+  if (isBack) {
+    // Cabello casi negro, cubre toda la parte superior y los lados
+    s += `<ellipse cx="${headCX}" cy="${headCY - headR*0.28}" rx="${headR*0.95}" ry="${headR*0.68}"
+      fill="${hairColor}"/>`;
+    s += `<rect x="${headCX-headR*0.93}" y="${headCY-headR*0.28}" width="${headR*1.86}" height="${headR*0.60}"
+      rx="5" fill="${hairColor}" opacity="0.95"/>`;
+  } else {
+    // Cabello marrón oscuro, solo parte superior
+    s += `<ellipse cx="${headCX}" cy="${headCY - headR*0.40}" rx="${headR*0.88}" ry="${headR*0.48}"
+      fill="${hairColor}" opacity="0.88"/>`;
+  }
+
+  // Cara (solo de frente)
+  if (!isBack) {
+    const eY  = headCY - headR*0.10;
+    const eOff = headR*0.30;
+    const eR   = headR*0.135;
+    s += `<circle cx="${headCX-eOff}" cy="${eY}" r="${eR}" fill="#1a1008"/>`;
+    s += `<circle cx="${headCX+eOff}" cy="${eY}" r="${eR}" fill="#1a1008"/>`;
+    // Brillo ojos
+    s += `<circle cx="${headCX-eOff+eR*0.3}" cy="${eY-eR*0.3}" r="${eR*0.38}" fill="white" opacity="0.7"/>`;
+    s += `<circle cx="${headCX+eOff+eR*0.3}" cy="${eY-eR*0.3}" r="${eR*0.38}" fill="white" opacity="0.7"/>`;
+    // Sonrisa
+    const sy = headCY + headR*0.30;
+    s += `<path d="M${headCX-eOff*0.75} ${sy} Q${headCX} ${sy+headR*0.22} ${headCX+eOff*0.75} ${sy}"
+      fill="none" stroke="#5a3010" stroke-width="1.2" stroke-linecap="round"/>`;
+    // Nariz
+    s += `<ellipse cx="${headCX}" cy="${headCY+headR*0.08}" rx="${headR*0.1}" ry="${headR*0.07}" fill="#d4824a" opacity="0.5"/>`;
+  }
+
+  return s;
+}
+
+/** Aclara un color hex dado un monto (0-255) */
+function lc(hex, amt) {
+  try {
+    let h = hex.replace('#','');
+    if (h.length===3) h=h.split('').map(x=>x+x).join('');
+    const r=Math.min(255,parseInt(h.slice(0,2),16)+amt);
+    const g=Math.min(255,parseInt(h.slice(2,4),16)+amt);
+    const b=Math.min(255,parseInt(h.slice(4,6),16)+amt);
+    return `rgb(${r},${g},${b})`;
+  } catch(_){ return hex; }
+}
+
+/* ================================================================
+   RENDERIZADO
+================================================================ */
+function renderScenesList() {
+  const list = document.getElementById('scenes-list');
+  list.innerHTML = '';
+  state.scenes.forEach((sc,i) => {
+    const d = document.createElement('div');
+    d.className = 'scene-item' + (i===state.currentScene?' active':'');
+    d.innerHTML = `
+      <div class="scene-name">${esc(sc.name)}</div>
+      <div class="scene-dur">${sc.duration}s</div>
+      <div class="scene-actions">
+        <span class="scene-btn" onclick="event.stopPropagation();duplicateScene(${i})" title="Duplicar">⧉</span>
+        <span class="scene-btn" onclick="event.stopPropagation();deleteScene(${i})" title="Eliminar" style="color:var(--accent2)">✕</span>
+      </div>`;
+    d.onclick = () => switchScene(i);
+    list.appendChild(d);
+  });
+}
+
+function renderGrid() {
+  const cellW = cw(), cellH = ch();
+  const sc = state.scenes[state.currentScene];
+
+  // Encabezados de columna (A, B, C…)
+  const colHdr = document.getElementById('col-headers');
+  colHdr.style.marginLeft = '40px';
+  colHdr.innerHTML = Array.from({length:state.cols},(_,c) =>
+    `<div class="col-header" style="width:${cellW}px;margin-right:4px;">${colLetter(c)}</div>`
+  ).join('');
+
+  // Filas
+  const rowsEl = document.getElementById('grid-rows');
+  rowsEl.innerHTML = '';
+
+  for (let r=0; r<state.rows; r++) {
+    const rowDiv = document.createElement('div');
+    rowDiv.className = 'grid-row';
+
+    // Etiqueta numérica de fila
+    const rowLbl = document.createElement('div');
+    rowLbl.className = 'row-header';
+    rowLbl.style.height = cellH + 'px';
+    rowLbl.textContent = r+1;
+    rowDiv.appendChild(rowLbl);
+
+    for (let c=0; c<state.cols; c++) {
+      const idx   = r*state.cols + c;
+      const p     = sc.participants[idx] || defaultParticipant();
+      const coord = indexToCoord(idx);
+
+      const cell = document.createElement('div');
+      cell.className = 'cell' + (state.selected.has(idx)?' selected':'');
+      cell.style.width  = cellW + 'px';
+      cell.style.height = cellH + 'px';
+
+      cell.innerHTML = `
+        <span class="coord">${coord}</span>
+        <svg viewBox="0 0 ${VW} ${VH}" xmlns="http://www.w3.org/2000/svg" style="flex:1;width:100%;">
+          ${drawStickman(p)}
+        </svg>`;
+
+      cell.addEventListener('click',      e => cellClick(idx, e));
+      cell.addEventListener('mousemove',  e => showTooltip(e, `Estudiante ${coord}`));
+      cell.addEventListener('mouseleave', ()  => hideTooltip());
+      rowDiv.appendChild(cell);
+    }
+    rowsEl.appendChild(rowDiv);
+  }
+}
+
+function renderProps() {
+  const editor = document.getElementById('props-editor');
+  const empty  = document.getElementById('props-empty');
+  if (state.selected.size === 0) { editor.style.display='none'; empty.style.display=''; return; }
+  editor.style.display=''; empty.style.display='none';
+
+  const sc  = state.scenes[state.currentScene];
+  const idx = [...state.selected][0];
+  const p   = sc.participants[idx];
+
+  // Multi-info
+  let mi = editor.querySelector('.multi-info'); if (mi) mi.remove();
+  if (state.selected.size > 1) {
+    const d = document.createElement('div');
+    d.className = 'multi-info';
+    d.textContent = `✦ ${state.selected.size} estudiantes seleccionados`;
+    editor.insertAdjacentElement('afterbegin', d);
+  }
+
+  // Colores por parte
+  const colorRows = document.getElementById('color-rows');
+  colorRows.innerHTML = COLOR_PARTS.map(part => {
+    const val = p[part.key] || part.def;
+    const presets = COLOR_PRESETS.map(c =>
+      `<div class="color-preset" style="background:${c};" title="${c}"
+        onclick="setProp('${part.key}','${c}')"></div>`
+    ).join('');
+    return `
+      <div class="color-part-row">
+        <div class="part-label">${part.label}</div>
+        <div class="color-part-inner">
+          <input type="color" value="${val}" title="Elegir color"
+            oninput="setProp('${part.key}',this.value)"/>
+          <div class="color-presets">${presets}</div>
+        </div>
+      </div>`;
+  }).join('');
+
+  // Posturas
+  document.getElementById('posture-opts').innerHTML = POSTURES.map(ps =>
+    `<div class="prop-option${p.posture===ps.id?' active':''}"
+      onclick="setProp('posture','${ps.id}')" title="${ps.label}">
+      <span class="icon">${ps.icon}</span><span>${ps.label}</span>
+    </div>`
+  ).join('');
+
+  // Brazos
+  document.getElementById('arms-opts').innerHTML = ARMS.map(ar =>
+    `<div class="prop-option${p.arms===ar.id?' active':''}"
+      onclick="setProp('arms','${ar.id}')" title="${ar.label}">
+      <span class="icon">${ar.icon}</span><span>${ar.label}</span>
+    </div>`
+  ).join('');
+}
+
+function renderPlaybar() {
+  document.getElementById('scene-indicator').textContent =
+    `Escena ${state.currentScene+1} / ${state.scenes.length}`;
+}
+
+/* ================================================================
+   TOOLTIP
+================================================================ */
+const tooltipEl = document.getElementById('tooltip');
+function showTooltip(e,t){ tooltipEl.textContent=t; tooltipEl.style.display='block'; tooltipEl.style.left=(e.clientX+14)+'px'; tooltipEl.style.top=(e.clientY-30)+'px'; }
+function hideTooltip(){ tooltipEl.style.display='none'; }
+
+/* ================================================================
+   REPRODUCCIÓN
+================================================================ */
+function togglePlay(){ isPlaying ? pausePlay() : startPlay(); }
+function startPlay(){ isPlaying=true; document.getElementById('play-btn').textContent='⏸'; scheduleNextScene(); }
+function pausePlay(){ isPlaying=false; document.getElementById('play-btn').textContent='▶'; clearTimeout(playTimer); clearInterval(progressTimer); }
+function stopPlay(){
+  pausePlay(); state.currentScene=0;
+  renderScenesList(); renderGrid(); renderPlaybar(); updateSceneHeader();
+  document.getElementById('progress-fill').style.width='0%';
+}
+function scheduleNextScene(){
+  if (!isPlaying) return;
+  const sc  = state.scenes[state.currentScene];
+  const spd = parseFloat(document.getElementById('speed-slider').value)||1;
+  const dur = (sc.duration/spd)*1000;
+  const fill = document.getElementById('progress-fill');
+  fill.style.width='0%'; clearInterval(progressTimer);
+  const t0=Date.now();
+  progressTimer=setInterval(()=>{
+    const pct=Math.min(100,((Date.now()-t0)/dur)*100);
+    fill.style.width=pct+'%'; if(pct>=100) clearInterval(progressTimer);
+  },50);
+  clearTimeout(playTimer);
+  playTimer=setTimeout(()=>{
+    if(!isPlaying) return;
+    if(state.currentScene<state.scenes.length-1){
+      state.currentScene++; renderScenesList(); renderGrid(); renderPlaybar(); updateSceneHeader(); scheduleNextScene();
+    } else { stopPlay(); }
+  }, dur);
+}
+function prevScene(){
+  if(state.currentScene>0){ state.currentScene--; state.selected.clear(); renderScenesList(); renderGrid(); renderProps(); renderPlaybar(); updateSceneHeader(); }
+}
+function nextScene(){
+  if(state.currentScene<state.scenes.length-1){ state.currentScene++; state.selected.clear(); renderScenesList(); renderGrid(); renderProps(); renderPlaybar(); updateSceneHeader(); }
+}
+
+/* ================================================================
+   MODO PRESENTACIÓN
+================================================================ */
+let pmIsPlaying=false, pmTimer=null;
+function enterPresentation(){ document.getElementById('presentation-mode').classList.add('active'); renderPM(); }
+function exitPresentation(){ document.getElementById('presentation-mode').classList.remove('active'); pmStop(); }
+function renderPM(){
+  const sc=state.scenes[state.currentScene];
+  document.getElementById('pm-scene-name').textContent=sc.name;
+  const grid=document.getElementById('pm-grid');
+  grid.style.cssText=`display:grid;grid-template-columns:repeat(${state.cols},82px);gap:5px;`;
+  grid.innerHTML='';
+  for(let i=0;i<state.rows*state.cols;i++){
+    const p=sc.participants[i]||defaultParticipant();
+    const d=document.createElement('div');
+    d.style.cssText='width:82px;height:98px;background:rgba(255,255,255,0.05);border-radius:6px;display:flex;flex-direction:column;align-items:center;padding:3px 2px;';
+    d.innerHTML=`<span style="font-size:9px;color:rgba(255,255,255,0.35);align-self:flex-start;padding-left:3px;font-weight:700;">${indexToCoord(i)}</span>
+      <svg viewBox="0 0 ${VW} ${VH}" style="flex:1;width:100%;" xmlns="http://www.w3.org/2000/svg">${drawStickman(p)}</svg>`;
+    grid.appendChild(d);
+  }
+}
+function pmTogglePlay(){
+  if(pmIsPlaying){ pmIsPlaying=false; clearTimeout(pmTimer); document.getElementById('pm-play-btn').textContent='▶ Play'; }
+  else { pmIsPlaying=true; document.getElementById('pm-play-btn').textContent='⏸ Pausar'; pmSchedule(); }
+}
+function pmSchedule(){
+  if(!pmIsPlaying) return;
+  const sc=state.scenes[state.currentScene];
+  const spd=parseFloat(document.getElementById('speed-slider').value)||1;
+  pmTimer=setTimeout(()=>{
+    if(!pmIsPlaying) return;
+    if(state.currentScene<state.scenes.length-1){ state.currentScene++; renderPM(); pmSchedule(); }
+    else { pmIsPlaying=false; document.getElementById('pm-play-btn').textContent='▶ Play'; }
+  },(sc.duration/spd)*1000);
+}
+function pmStop(){ pmIsPlaying=false; clearTimeout(pmTimer); document.getElementById('pm-play-btn').textContent='▶ Play'; state.currentScene=0; renderPM(); }
+function pmPrev(){ if(state.currentScene>0){ state.currentScene--; renderPM(); } }
+function pmNext(){ if(state.currentScene<state.scenes.length-1){ state.currentScene++; renderPM(); } }
+
+/* ================================================================
+   EXPORTAR / IMPORTAR
+================================================================ */
+function exportJSON(){
+  const json=JSON.stringify({rows:state.rows,cols:state.cols,scenes:state.scenes},null,2);
+  const url=URL.createObjectURL(new Blob([json],{type:'application/json'}));
+  const a=document.createElement('a'); a.href=url; a.download='coreografia.json'; a.click(); URL.revokeObjectURL(url);
+}
+function openImport(){ document.getElementById('import-textarea').value=''; document.getElementById('modal-import').classList.add('active'); }
+function doImport(){
+  try{
+    const data=JSON.parse(document.getElementById('import-textarea').value);
+    if(!data.scenes||!data.rows||!data.cols) throw new Error('Formato inválido');
+    Object.assign(state,{rows:data.rows,cols:data.cols,scenes:data.scenes,currentScene:0,selected:new Set()});
+    document.getElementById('inp-rows').value=state.rows;
+    document.getElementById('inp-cols').value=state.cols;
+    renderScenesList(); renderGrid(); renderProps(); renderPlaybar(); updateSceneHeader();
+    closeModal('modal-import');
+  }catch(e){ alert('Error al importar: '+e.message); }
+}
+
+function exportParticipants(){
+  const pL={ stand:'De pie', crouch:'Agachado', leanL:'Inc. Izquierda', leanR:'Inc. Derecha', back:'De espaldas', front:'De frente' };
+  const aL={ down:'Brazos abajo', up:'Brazos arriba', open:'Brazos abiertos', leftUp:'Brazo izq. arriba', rightUp:'Brazo der. arriba', cross:'Brazos cruzados' };
+  let txt='';
+  for(let i=0;i<state.rows*state.cols;i++){
+    const coord=indexToCoord(i);
+    txt+=`━━━━━━━━━━━━━━━━━━━━━━━\nEstudiante: ${coord}\n`;
+    state.scenes.forEach(sc=>{
+      const p=sc.participants[i]||defaultParticipant();
+      txt+=`[${sc.name}] ${pL[p.posture]||p.posture} — ${aL[p.arms]||p.arms}\n`;
+      txt+=`  Camiseta frente: ${p.shirtFront}  |  Espalda: ${p.shirtBack}\n`;
+    });
+    txt+='\n';
+  }
+  document.getElementById('participants-text').value=txt;
+  document.getElementById('modal-participants').classList.add('active');
+}
+function copyParticipants(){ const ta=document.getElementById('participants-text'); ta.select(); document.execCommand('copy'); alert('¡Copiado!'); }
+
+/* ================================================================
+   UTILIDADES
+================================================================ */
+function closeModal(id){ document.getElementById(id).classList.remove('active'); }
+function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+document.querySelectorAll('.modal-overlay').forEach(el=>el.addEventListener('click',e=>{ if(e.target===el) el.classList.remove('active'); }));
+
+// Zoom con Ctrl+Rueda
+document.getElementById('grid-wrap').addEventListener('wheel',e=>{
+  if(e.ctrlKey||e.metaKey){ e.preventDefault(); changeZoom(e.deltaY<0?0.1:-0.1); }
+},{passive:false});
+
+// Teclado
+document.addEventListener('keydown',e=>{
+  if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)) return;
+  if(e.key==='ArrowLeft')  prevScene();
+  if(e.key==='ArrowRight') nextScene();
+  if(e.key===' ')          { e.preventDefault(); togglePlay(); }
+  if(e.key==='Escape')     { exitPresentation(); clearSelection(); }
+  if(e.key==='a'&&(e.ctrlKey||e.metaKey)){ e.preventDefault(); selectAll(); }
+  if(e.key==='+'&&e.ctrlKey){ e.preventDefault(); changeZoom(0.15); }
+  if(e.key==='-'&&e.ctrlKey){ e.preventDefault(); changeZoom(-0.15); }
+});
+
+/* ================================================================
+   ARRANQUE
+================================================================ */
+init();
+</script>
+</body>
+</html>
